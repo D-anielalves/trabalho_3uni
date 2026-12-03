@@ -6,7 +6,7 @@
 #define RAIO_TERRA_KM 6371.0 // Raio médio da Terra em quilômetros.
 #define PI 3.14159265358979323846 // Valor de pi.
 #define MUNICIPIO  2409407 // Código do município de Pau dos Ferros.
-#define MAX_CIDADES 600 // Numero máximo somando RN + CE + PB = 574
+#define MAX_CIDADES 5571 // Numero máximo somando RN + CE + PB = 574
 #define TOP 10 // Número de municípios mais próximos a serem exibidos.
 
 typedef struct {
