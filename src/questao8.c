@@ -28,8 +28,6 @@ static const int CODIGOS[N] = {
 
 static Municipio cidades[N];
 static double d[N][N]; /* d[i][j] = distancia de Haversine entre i e j */
-
-/* Tabela da programacao dinamica (~38 MB, por isso static). */
 static double dp[1 << M][M];
 static signed char anterior[1 << M][M];
 
@@ -110,7 +108,62 @@ static double resolverTsp(int rota[]) {
     }
     return melhor;
 }
+static void gerarSvg(const int rota[], const int ordem[]) {
+    FILE *f = fopen("rota.svg", "w");
+    if (f == NULL) {
+        fprintf(stderr, "Nao consegui criar rota.svg\n");
+        return;
+    }
+    const double AREA_LARGURA = 740.0, MARGEM = 80.0, FOLGA_TEXTO = 140.0;
 
+    double minLat = cidades[0].latitude, maxLat = minLat;
+    double minLon = cidades[0].longitude, maxLon = minLon;
+    for (int i = 1; i < N; i++) {
+        if (cidades[i].latitude < minLat) minLat = cidades[i].latitude;
+        if (cidades[i].latitude > maxLat) maxLat = cidades[i].latitude;
+        if (cidades[i].longitude < minLon) minLon = cidades[i].longitude;
+        if (cidades[i].longitude > maxLon) maxLon = cidades[i].longitude;
+    }
+
+    /* 1 grau de longitude e' mais curto que 1 de latitude: corrige com cos. */
+    double fatorLon = cos(grausParaRadianos((minLat + maxLat) / 2));
+    /* Escala pela largura; a altura do desenho segue a proporcao real. */
+    double escala = AREA_LARGURA / ((maxLon - minLon) * fatorLon);
+    double LARGURA = 2 * MARGEM + AREA_LARGURA + FOLGA_TEXTO;
+    double ALTURA = 2 * MARGEM + (maxLat - minLat) * escala;
+
+    fprintf(f, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+    fprintf(f, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"%.0f\" "
+               "height=\"%.0f\" viewBox=\"0 0 %.0f %.0f\">\n",
+            LARGURA, ALTURA, LARGURA, ALTURA);
+    fprintf(f, "<rect width=\"100%%\" height=\"100%%\" fill=\"white\"/>\n");
+    fprintf(f, "<text x=\"%.0f\" y=\"30\" font-size=\"18\" "
+               "font-family=\"sans-serif\">Rota de menor distancia a partir de "
+               "%s</text>\n", MARGEM, cidades[0].nome);
+
+    /* Percurso: uma polilinha passando pelas cidades na ordem da rota. */
+    fprintf(f, "<polyline fill=\"none\" stroke=\"#d33\" stroke-width=\"2\" "
+               "points=\"");
+    for (int p = 0; p <= N; p++) {
+        const Municipio *m = &cidades[rota[p]];
+        fprintf(f, "%.1f,%.1f ", MARGEM + (m->longitude - minLon) * fatorLon * escala,
+                MARGEM + (maxLat - m->latitude) * escala);
+    }
+    fprintf(f, "\"/>\n");
+
+    /* Cidades: a origem em vermelho, as demais em azul, com a ordem. */
+    for (int i = 0; i < N; i++) {
+        double x = MARGEM + (cidades[i].longitude - minLon) * fatorLon * escala;
+        double y = MARGEM + (maxLat - cidades[i].latitude) * escala;
+        fprintf(f, "<circle cx=\"%.1f\" cy=\"%.1f\" r=\"5\" fill=\"%s\"/>\n",
+                x, y, i == 0 ? "#d33" : "#36c");
+        fprintf(f, "<text x=\"%.1f\" y=\"%.1f\" font-size=\"11\" "
+                   "font-family=\"sans-serif\">%d. %s</text>\n",
+                x + 8, y - 6, ordem[i], cidades[i].nome);
+    }
+    fprintf(f, "</svg>\n");
+    fclose(f);
+}
 int main(void) {
     /* 1. Consulta as 19 cidades (com tentativas, como nas outras questoes). */
     for (int i = 0; i < N; i++) {
@@ -150,5 +203,11 @@ int main(void) {
                p == N ? "  (volta a origem)" : "");
     }
     printf("\nDistancia total: %.2f km\n", total);
+    int ordem[N];
+    for (int p = 0; p < N; p++) {
+        ordem[rota[p]] = p;
+    }
+    gerarSvg(rota, ordem);
+    printf("Mapas gerados: rota.svg\n");
     return 0;
 }

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="479" viewBox="0 0 1040 479">
+<rect width="100%" height="100%" fill="white"/>
+<text x="80" y="30" font-size="18" font-family="sans-serif">Rota de menor distancia a partir de Acari</text>
+<polyline fill="none" stroke="#d33" stroke-width="2" points="459.5,399.2 504.5,292.3 619.5,299.4 743.0,351.8 820.0,398.2 784.5,347.2 696.4,304.1 652.6,227.8 487.3,221.3 457.1,185.3 448.6,153.1 376.6,209.9 376.9,80.0 235.7,93.7 181.7,218.2 80.0,350.3 154.9,385.9 169.4,351.3 208.2,338.4 459.5,399.2 "/>
+<circle cx="459.5" cy="399.2" r="5" fill="#d33"/>
+<text x="467.5" y="393.2" font-size="11" font-family="sans-serif">0. Acari</text>
+<circle cx="376.6" cy="209.9" r="5" fill="#36c"/>
+<text x="384.6" y="203.9" font-size="11" font-family="sans-serif">11. Assú</text>
+<circle cx="457.1" cy="185.3" r="5" fill="#36c"/>
+<text x="465.1" y="179.3" font-size="11" font-family="sans-serif">9. Afonso Bezerra</text>
+<circle cx="80.0" cy="350.3" r="5" fill="#36c"/>
+<text x="88.0" y="344.3" font-size="11" font-family="sans-serif">15. Água Nova</text>
+<circle cx="154.9" cy="385.9" r="5" fill="#36c"/>
+<text x="162.9" y="379.9" font-size="11" font-family="sans-serif">16. Alexandria</text>
+<circle cx="208.2" cy="338.4" r="5" fill="#36c"/>
+<text x="216.2" y="332.4" font-size="11" font-family="sans-serif">18. Almino Afonso</text>
+<circle cx="448.6" cy="153.1" r="5" fill="#36c"/>
+<text x="456.6" y="147.1" font-size="11" font-family="sans-serif">10. Alto do Rodrigues</text>
+<circle cx="487.3" cy="221.3" r="5" fill="#36c"/>
+<text x="495.3" y="215.3" font-size="11" font-family="sans-serif">8. Angicos</text>
+<circle cx="169.4" cy="351.3" r="5" fill="#36c"/>
+<text x="177.4" y="345.3" font-size="11" font-family="sans-serif">17. Antônio Martins</text>
+<circle cx="181.7" cy="218.2" r="5" fill="#36c"/>
+<text x="189.7" y="212.2" font-size="11" font-family="sans-serif">14. Apodi</text>
+<circle cx="376.9" cy="80.0" r="5" fill="#36c"/>
+<text x="384.9" y="74.0" font-size="11" font-family="sans-serif">12. Areia Branca</text>
+<circle cx="784.5" cy="347.2" r="5" fill="#36c"/>
+<text x="792.5" y="341.2" font-size="11" font-family="sans-serif">5. Arez</text>
+<circle cx="820.0" cy="398.2" r="5" fill="#36c"/>
+<text x="828.0" y="392.2" font-size="11" font-family="sans-serif">4. Baía Formosa</text>
+<circle cx="235.7" cy="93.7" r="5" fill="#36c"/>
+<text x="243.7" y="87.7" font-size="11" font-family="sans-serif">13. Baraúna</text>
+<circle cx="619.5" cy="299.4" r="5" fill="#36c"/>
+<text x="627.5" y="293.4" font-size="11" font-family="sans-serif">2. Barcelona</text>
+<circle cx="652.6" cy="227.8" r="5" fill="#36c"/>
+<text x="660.6" y="221.8" font-size="11" font-family="sans-serif">7. Bento Fernandes</text>
+<circle cx="504.5" cy="292.3" r="5" fill="#36c"/>
+<text x="512.5" y="286.3" font-size="11" font-family="sans-serif">1. Bodó</text>
+<circle cx="696.4" cy="304.1" r="5" fill="#36c"/>
+<text x="704.4" y="298.1" font-size="11" font-family="sans-serif">6. Bom Jesus</text>
+<circle cx="743.0" cy="351.8" r="5" fill="#36c"/>
+<text x="751.0" y="345.8" font-size="11" font-family="sans-serif">3. Brejinho</text>
+</svg>
