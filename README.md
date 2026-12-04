@@ -60,61 +60,25 @@ O `haversine_teste`, com coordenadas fixas de Natal e Pau dos Ferros, resulta em
 
 Consulta os dois municípios pelos códigos 2409407 e 2408003, mostra os dados de cada um e calcula a distância. O resultado é a distância de grande círculo, em linha reta sobre a superfície, e não a de uma rota por rodovias.
 
-**Resultado obtido:**
-
-```text
-[colar aqui a saída de ./questao1]
-```
-
 ### Questão 2
 
 Lista os municípios, mantém os do RN, CE e PB, calcula a distância de cada um até Pau dos Ferros, ordena e mostra os 10 primeiros, sem incluir Pau dos Ferros.
-
-**Resultado obtido:**
-
-```text
-[colar aqui a saída de ./questao2]
-```
 
 ### Questão 3
 
 Calcula, para cada município do RN, a distância até Pau dos Ferros e até Mossoró. Mostra os que estão a até 100 km **dos dois**. As próprias cidades de referência não são excluídas explicitamente pelo código.
 
-**Resultado obtido:**
-
-```text
-[colar aqui a saída de ./questao3]
-```
-
 ### Questão 5
 
 Os vértices são os municípios do RN. Há aresta entre dois deles se a distância for de até 20 km, armazenada em matriz de adjacência. A BFS encontra a rota com **menos trechos**, que não é necessariamente a de menor distância. Se não houver rota, o programa informa quantos municípios foram alcançados.
-
-**Resultado obtido:**
-
-```text
-[colar aqui a saída de ./questao5]
-```
 
 ### Questão 6
 
 Os vértices são os municípios do CE, RN e PB, com arestas de até 30 km. O algoritmo de Dijkstra (na função `DFS` do código) encontra a rota de menor distância total. Se não houver rota, o programa calcula o menor limite por trecho que a tornaria possível.
 
-**Resultado obtido:**
-
-```text
-[colar aqui a saída de ./questao6]
-```
-
 ### Questão 7
 
 Os vértices são todos os municípios do Brasil, com arestas de até 15 km em listas de adjacência. Antes de calcular a Haversine, o programa descarta pares com diferença de latitude acima de 0,15 grau. Cada consulta tem até 3 tentativas. Para cada UF, mostra o município de maior grau (com empates) e quantos vizinhos são de outra UF.
-
-**Resultado obtido:**
-
-```text
-[colar aqui a saída de ./questao7]
-```
 
 ### Questão 8
 
